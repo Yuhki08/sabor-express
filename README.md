@@ -11,7 +11,7 @@ Utiliza **K-Means** para agrupar entregas próximas e **A\*** para encontrar rot
 - Algoritmo A*  
 
 ## 🗂 Estrutura
-faculdade/
+sabor-express/
 │ app.py
 │ requirements.txt
 │ /src/
