@@ -1,22 +1,21 @@
-# src/clustering.py
-import pandas as pd
-from sklearn.cluster import KMeans
 import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+import pandas as pd
+import os
 
-def cluster_orders(orders_csv, k=3):
-    df = pd.read_csv(orders_csv)
-    coords = df[['lat','lon']].values
-    kmeans = KMeans(n_clusters=k, random_state=0).fit(coords)
-    df['cluster'] = kmeans.labels_
-    return df, kmeans
+def agrupar_entregas(df):
+    X = df[['x', 'y']].values
+    kmeans = KMeans(n_clusters=3, random_state=42)
+    df['cluster'] = kmeans.fit_predict(X)
 
-def plot_clusters(df, kmeans, out_path):
-    plt.figure(figsize=(6,6))
-    for c in df['cluster'].unique():
-        sub = df[df['cluster']==c]
-        plt.scatter(sub['lon'], sub['lat'])
-    centers = kmeans.cluster_centers_
-    plt.scatter(centers[:,1], centers[:,0], marker='X', s=100)
-    plt.xlabel('lon'); plt.ylabel('lat')
-    plt.title('Clusters de Entregas')
-    plt.savefig(out_path, dpi=150)
+    plt.figure(figsize=(6, 4))
+    plt.scatter(df['x'], df['y'], c=df['cluster'], cmap='viridis')
+    plt.title('Agrupamento de Entregas (K-Means)')
+    plt.xlabel('Longitude')
+    plt.ylabel('Latitude')
+
+    caminho_img = os.path.join('static', 'cluster_plot.png')
+    plt.savefig(caminho_img)
+    plt.close()
+
+    return df.to_html(classes='table table-striped'), 'cluster_plot.png'

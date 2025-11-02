@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Resultados da Otimização</h1>
+
+    <h2>📦 Entregas Agrupadas</h2>
+    {{ clusters|safe }}
+
+    <h2>🗺️ Rota Otimizada</h2>
+    <p><strong>Rota sugerida:</strong> {{ rota }}</p>
+
+    <h2>📊 Visualização dos Clusters</h2>
+    <img src="/static/{{ imagem }}" width="600">
+
+    <br><br>
+    <a href="/">← Voltar</a>
+</body>
+</html>

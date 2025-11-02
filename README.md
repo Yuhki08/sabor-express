@@ -1,17 +1,27 @@
-# Rota Inteligente — Sabor Express
+# 🚚 Rota Inteligente: Otimização de Entregas com IA
 
-## Objetivo
-Desenvolver uma solução que otimiza rotas de entregas para reduzir tempo e distância, usando algoritmos de busca (A*, Dijkstra), representação por grafos e clustering (K-Means/DBSCAN).
+## 🎯 Descrição
+Projeto desenvolvido para otimizar entregas de uma empresa local usando **algoritmos de IA**.  
+Utiliza **K-Means** para agrupar entregas próximas e **A\*** para encontrar rotas eficientes.
 
-## Abordagem
-1. Construção do grafo a partir de `data/map_nodes.csv` e `data/map_edges.csv`.
-2. Agrupamento das entregas (K-Means) para atribuir zonas a entregadores.
-3. Para cada cluster, calcula-se rota ótima ligando origem (restaurante) aos pontos de entrega usando A* com heurística baseada em distância Haversine.
-4. Avaliação por métricas: distância total, tempo estimado, custo combustível, tempo de execução e silhouette score.
+## 🧠 Tecnologias
+- Python + Flask  
+- Pandas, Matplotlib  
+- Scikit-Learn (K-Means)  
+- Algoritmo A*  
 
-## Como rodar (exemplo)
-1. Criar ambiente:
+## 🗂 Estrutura
+faculdade/
+│ app.py
+│ requirements.txt
+│ /src/
+│ /templates/
+│ /static/
+│ /data/
+
+## 🚀 Como executar
 ```bash
 python -m venv venv
-source venv/bin/activate    # ou venv\Scripts\activate no Windows
+venv\Scripts\activate
 pip install -r requirements.txt
+python app.py
